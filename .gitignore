@@ -1,0 +1,12 @@
+.env
+*.bak
+probe_accounts.sh
+connect_all_9.sh
+register_now.sh
+test_connect.sh
+setup_temporal_vps.sh
+bootstrap_account.sh
+deploy_vps.sh
+finish_vps.sh
+fix_redis_vps.sh
+patch_providers_vps.sh
