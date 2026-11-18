@@ -167,3 +167,4 @@ docker exec -e PGPASSWORD=404c7c44b66dcb5dc0a0bc03a9048f66 twenty-db \
 
 cd /opt/postiz
 docker compose up -d --force-recreate
+

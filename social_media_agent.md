@@ -25,7 +25,7 @@ You execute the **entire social media workflow from beginning to end** without d
 - **Connected Active Channels (10):**
   1. `bluesky` — `techstarz101.bsky.social` (`did:plc:fyc3w7mzzz5spwkl6ohydgfb`)
   2. `instagram` — `@techstarz101`
-  3. `facebook` — `Techstarz 101 (Facebook Page)`
+  3. `facebook` — `techstarz101` Page (ID `61596716728528`): https://www.facebook.com/people/techstarz101/61596716728528/ (share link https://www.facebook.com/share/1DYG33EtkW/, admin profile https://www.facebook.com/tfisher314). Note: `facebook.com/techstarz101` is NOT a valid vanity URL.
   4. `x` — `@techstarz101`
   5. `tiktok` — `@techstarz101`
   6. `tiktok-business` — `@techstarz101`
