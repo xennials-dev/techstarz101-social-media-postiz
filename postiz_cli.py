@@ -14,6 +14,7 @@ import urllib.request
 
 def _load_hermes_env() -> None:
     env_candidates = [
+        Path(__file__).resolve().parent / ".env",
         Path(os.environ.get("HERMES_HOME", "")) / ".env" if os.environ.get("HERMES_HOME") else None,
         Path.home() / "AppData" / "Local" / "hermes" / ".env",
         Path.home() / ".hermes" / ".env",

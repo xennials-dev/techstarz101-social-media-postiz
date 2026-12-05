@@ -6,12 +6,18 @@ import http.server
 import json
 from pathlib import Path
 import subprocess
+import sys
 import urllib.parse
 
 PORT = 7875
-VIDEO_PATH = Path(r"C:\Users\tee\projects\video-agent\output\output_vertical.mp4")
-POSTIZ_CLI = Path(r"C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py")
-PY_EXE = r"C:\Users\tee\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\python.exe"
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+_DEFAULT_VIDEO = _REPO_ROOT / "media" / "videos" / "output_vertical.mp4"
+_ALT_VIDEO = Path.home() / "projects" / "video-agent" / "output" / "output_vertical.mp4"
+VIDEO_PATH = _DEFAULT_VIDEO if _DEFAULT_VIDEO.is_file() else _ALT_VIDEO
+_LOCAL_CLI = _REPO_ROOT / "postiz_cli.py"
+_HERMES_CLI = Path.home() / "AppData" / "Local" / "hermes" / "skills" / "social-media" / "postiz" / "scripts" / "postiz_cli.py"
+POSTIZ_CLI = _LOCAL_CLI if _LOCAL_CLI.is_file() else _HERMES_CLI
+PY_EXE = sys.executable
 
 HTML_PAGE = """<!DOCTYPE html>
 <html lang="en">

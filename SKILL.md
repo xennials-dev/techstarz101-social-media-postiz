@@ -25,21 +25,21 @@ Run the bundled CLI script using Python:
 
 ### 1. Verify Connection & List Connected Channels
 ```powershell
-python "C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py" channels
+python postiz_cli.py channels
 ```
 
 ### 2. Broadcast a Test / Live Post to All Connected Channels Immediately
 ```powershell
-python "C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py" post --type now --content "Sovereign AI Agents & Local Mesh Workflows are live at https://techstarz101.com/audit — cut SaaS bloat with n8n, Twenty CRM & Hermes Agent."
+python postiz_cli.py post --type now --content "Sovereign AI Agents & Local Mesh Workflows are live at https://techstarz101.com/audit — cut SaaS bloat with n8n, Twenty CRM & Hermes Agent."
 ```
 
 ### 3. Schedule a Post or Thread for a Specific ISO-8601 Date
 ```powershell
-python "C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py" post --type schedule --date "2026-11-18T14:00:00.000Z" --platforms x,linkedin,reddit --content "How we replace $1,850/mo of fragmented SaaS with a sovereign 10-tool AI stack:" --thread "Full architecture & ROI breakdown: https://techstarz101.com/blueprint"
+python postiz_cli.py post --type schedule --date "2026-11-18T14:00:00.000Z" --platforms x,linkedin,reddit --content "How we replace $1,850/mo of fragmented SaaS with a sovereign 10-tool AI stack:" --thread "Full architecture & ROI breakdown: https://techstarz101.com/blueprint"
 ```
 
 ### 4. Dry-Run Validation (No API Key Required)
 ```powershell
-python "C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py" post --dry-run --type now --content "Testing Techstarz 101 multi-channel sync via Postiz + Hermes Agent!"
+python postiz_cli.py post --dry-run --type now --content "Testing Techstarz 101 multi-channel sync via Postiz + Hermes Agent!"
 ```
 

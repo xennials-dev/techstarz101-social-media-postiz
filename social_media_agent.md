@@ -19,9 +19,9 @@ You execute the **entire social media workflow from beginning to end** without d
 
 - **Sovereign Postiz Dashboard:** `http://2.25.238.185:4200/launches` (and `https://postiz.techstarz101.com`)
 - **Postiz Public REST API:** `http://2.25.238.185:4200/api/public/v1`
-- **Hermes Postiz CLI:** `C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py`
-- **Saved Channel Roster Config:** `C:\Users\tee\AppData\Local\hermes\postiz\social_accounts.json` (mirrored on VPS at `/opt/postiz/config/social_accounts.json`)
-- **n8n Multi-Channel Webhook Bridge:** `c:\Users\tee\.gemini\antigravity-ide\scratch\n8n-triggers-suite\workflows\postiz_multi_channel_broadcast.json`
+- **Hermes Postiz CLI:** `postiz_cli.py` (or `C:\Users\teefi\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py`)
+- **Saved Channel Roster Config:** `social_accounts.json` (`C:\Users\teefi\AppData\Local\hermes\postiz\social_accounts.json`, mirrored on VPS at `/opt/postiz/config/social_accounts.json`)
+- **n8n Multi-Channel Webhook Bridge:** `n8n_postiz_multi_channel_broadcast.json`
 - **Connected Active Channels (10):**
   1. `bluesky` — `techstarz101.bsky.social` (`did:plc:fyc3w7mzzz5spwkl6ohydgfb`)
   2. `instagram` — `@techstarz101`
@@ -56,12 +56,12 @@ Generate platform-compliant copy tailored to each connected network:
 - **Discord (`discord`)**: Community announcement format with bold headers and direct action links.
 
 ### Stage 3: Visual & Video Asset Preparation
-- If media is needed, attach public media URLs (`--media <url>`) or invoke character-locked assets from `C:/Users/tee/.gemini/config/assets/characters/`.
+- If media is needed, attach public media URLs (`--media <url>`) or invoke character-locked assets from `media/` or `C:/Users/teefi/.gemini/config/assets/characters/`.
 
 ### Stage 4: Pre-Flight Channel & Link Audit
 Before dispatching, verify all 10 channels are online and healthy:
 ```powershell
-& "C:\Users\tee\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\python.exe" -X utf8 "C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py" channels
+python postiz_cli.py channels
 ```
 If any channel is missing or disabled on the VPS (`2.25.238.185`), automatically re-run `/tmp/connect_all_9.sh` over `ssh xennials-vps` to self-heal the integration roster.
 
@@ -69,10 +69,10 @@ If any channel is missing or disabled on the VPS (`2.25.238.185`), automatically
 Publish immediately or schedule across all target platforms via `postiz_cli.py`:
 ```powershell
 # Immediate multi-channel broadcast
-& "C:\Users\tee\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\python.exe" -X utf8 "C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py" post --type now --content "<primary copy>" --thread "<follow-up CTA>"
+python postiz_cli.py post --type now --content "<primary copy>" --thread "<follow-up CTA>"
 
 # Scheduled multi-channel broadcast
-& "C:\Users\tee\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\python.exe" -X utf8 "C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py" post --type schedule --date "<YYYY-MM-DDTHH:MM:SS.000Z>" --platforms "bluesky,x,instagram,facebook,tiktok,reddit,discord,threads,youtube" --content "<primary copy>"
+python postiz_cli.py post --type schedule --date "<YYYY-MM-DDTHH:MM:SS.000Z>" --platforms "bluesky,x,instagram,facebook,tiktok,reddit,discord,threads,youtube" --content "<primary copy>"
 ```
 
 ### Stage 6: Verification & Reporting

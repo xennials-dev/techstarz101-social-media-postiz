@@ -106,12 +106,21 @@ def render_vertical_video(input_path, output_path, text_content):
 
 
 if __name__ == "__main__":
-    base_dir = Path(r"C:\Users\tee\OneDrive\Desktop\techstarz101")
-    src = base_dir / "summary_of_services.mp4" if (base_dir / "summary_of_services.mp4").is_file() else Path("summary_of_services.mp4")
-    out = base_dir / "output_vertical.mp4" if base_dir.is_dir() else Path("output_vertical.mp4")
+    import argparse
+
+    repo_videos = Path(__file__).resolve().parent.parent / "media" / "videos"
+    desktop_dir = Path.home() / "OneDrive" / "Desktop" / "techstarz101"
+    default_base = repo_videos if repo_videos.is_dir() else (desktop_dir if desktop_dir.is_dir() else Path("."))
+
+    parser = argparse.ArgumentParser(description="Render 9:16 vertical social video with caption banner.")
+    parser.add_argument("--input", type=Path, default=default_base / "summary_of_services.mp4")
+    parser.add_argument("--output", type=Path, default=default_base / "output_vertical.mp4")
+    parser.add_argument("--text", default="Stop renting your software. Own your AI stack.")
+    args = parser.parse_args()
+
     render_vertical_video(
-        input_path=src,
-        output_path=out,
-        text_content="Stop renting your software. Own your AI stack.",
+        input_path=args.input,
+        output_path=args.output,
+        text_content=args.text,
     )
 

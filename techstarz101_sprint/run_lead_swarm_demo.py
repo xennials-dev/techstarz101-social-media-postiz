@@ -23,15 +23,16 @@ import sys
 import urllib.error
 import urllib.request
 
-HERMES_ENV = Path(r"C:\Users\tee\AppData\Local\hermes\.env")
-SPRINT_DIR = Path(r"c:\Users\tee\.gemini\antigravity-ide\scratch\hermes-agent\techstarz101_sprint")
-VIDEO_OUT_DIR = Path(r"C:\Users\tee\projects\video-agent\output")
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+HERMES_ENV = Path.home() / "AppData" / "Local" / "hermes" / ".env"
+SPRINT_DIR = Path(__file__).resolve().parent
+VIDEO_OUT_DIR = Path.home() / "projects" / "video-agent" / "output"
 FINAL_VIDEO = VIDEO_OUT_DIR / "techstarz101_390_wedge_proof.mp4"
-SOURCE_EXPLAINER = Path(r"c:\Users\tee\.gemini\antigravity-ide\scratch\techstarz101-explainer\techstarz101-explainer.mp4")
-CHAR_REF = Path(r"C:\Users\tee\.gemini\config\assets\characters\character_03_executive_suite_suit.jpg")
+SOURCE_EXPLAINER = _REPO_ROOT / "media" / "videos" / "summary_of_services.mp4"
+CHAR_REF = Path.home() / ".gemini" / "config" / "assets" / "characters" / "character_03_executive_suite_suit.jpg"
 OBS_EXE = Path(r"C:\Program Files\obs-studio\bin\64bit\obs64.exe")
-OBS_SCENES_DIR = Path(os.environ.get("APPDATA", r"C:\Users\tee\AppData\Roaming")) / "obs-studio" / "basic" / "scenes"
-POSTIZ_CLI = Path(r"C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py")
+OBS_SCENES_DIR = Path(os.environ.get("APPDATA", str(Path.home() / "AppData" / "Roaming"))) / "obs-studio" / "basic" / "scenes"
+POSTIZ_CLI = _REPO_ROOT / "postiz_cli.py"
 
 
 def load_env() -> dict[str, str]:
@@ -171,7 +172,7 @@ def launch_obs_preview(video_path: Path) -> bool:
 
 
 def stage_postiz_draft() -> dict:
-    py_exe = r"C:\Users\tee\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\python.exe"
+    py_exe = sys.executable
     pitch = (
         "At Techstarz101.com, we build sovereign AI systems (n8n, Twenty CRM, Listmonk, Hermes) "
         "that cut SaaS bloat and replace manual ops. For a flat $390 48-hour sprint, I'll audit "

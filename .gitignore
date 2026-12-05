@@ -1,4 +1,7 @@
 .env
+.venv/
+__pycache__/
+*.pyc
 *.bak
 probe_accounts.sh
 connect_all_9.sh
